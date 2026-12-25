@@ -2,7 +2,7 @@
 
 Public documentation for the [Sawala Cloud](https://sawala.cloud) platform — the source of [docs.sawala.cloud](https://docs.sawala.cloud) (in-flight).
 
-Covers every shipped Sawala product (Kontena, Berkasna, Formulir today; Sebar, Kiosna, Kelasna, Ajena as they ship) with four content surfaces per product, following the [Diátaxis](https://diataxis.fr/) shape: Tutorials, How-to Guides, Reference, and Explanation.
+Covers every shipped Sawala product (Kontena, Berkasna, Formulir today; Sebar, Kelasna, Ajena as they ship) with four content surfaces per product, following the [Diátaxis](https://diataxis.fr/) shape: Tutorials, How-to Guides, Reference, and Explanation.
 
 Bilingual: **Bahasa Indonesia** (default) and **English**.
 
