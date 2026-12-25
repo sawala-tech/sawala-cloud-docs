@@ -1,4 +1,4 @@
-import { getPageImage, getPageMarkdownUrl, source } from '@/lib/source';
+import { getPageImage, getPageMarkdownUrl, isUnreleased, source } from '@/lib/source';
 import {
   DocsBody,
   DocsDescription,
@@ -59,6 +59,7 @@ export async function generateMetadata(
   return {
     title: page.data.title,
     description: page.data.description,
+    robots: isUnreleased(page.path) ? { index: false, follow: false } : undefined,
     openGraph: {
       images: getPageImage(page).url,
     },

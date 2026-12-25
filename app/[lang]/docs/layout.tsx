@@ -1,4 +1,4 @@
-import { source } from '@/lib/source';
+import { publicSource } from '@/lib/source';
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 import { baseOptions } from '@/lib/layout.shared';
 
@@ -8,7 +8,7 @@ export default async function Layout({
 }: LayoutProps<'/[lang]/docs'>) {
   const { lang } = await params;
   return (
-    <DocsLayout tree={source.pageTree[lang]} {...baseOptions(lang)}>
+    <DocsLayout tree={publicSource.pageTree[lang]} {...baseOptions(lang)}>
       {children}
     </DocsLayout>
   );
