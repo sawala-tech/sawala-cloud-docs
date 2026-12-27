@@ -1,0 +1,79 @@
+---
+title: Hubungkan Claude ke Sawala Cloud
+description: Tambahkan konektor Sawala Cloud ke Claude, pilih organisasi yang boleh diakses, lalu kelola konten, formulir, dan file lewat obrolan.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+Dengan konektor Sawala Cloud, Claude bisa bekerja dengan konten, formulir, dan file Anda. Anda cukup masuk dengan akun Sawala. Tidak ada yang perlu dipasang dan tidak ada kunci yang perlu disalin.
+
+## Yang Anda perlukan
+
+- Akun Sawala Cloud yang menjadi anggota setidaknya satu organisasi. Lihat [Akun & cara masuk](/id/docs/general-concepts/accounts-and-sign-in).
+- Claude di web, desktop, atau ponsel, atau Claude Code. Paket Claude Anda harus mendukung konektor kustom.
+
+## Hubungkan
+
+1. Di Claude, buka **Settings → Connectors**, lalu tambahkan konektor kustom.
+2. Masukkan alamat ini:
+
+   ```
+   https://mcp.sawala.cloud/mcp
+   ```
+
+3. Pilih **Connect**, lalu masuk dengan akun Sawala Anda.
+4. Pilih organisasi yang boleh diakses Claude, paling banyak lima, lalu setujui.
+
+Untuk Claude Code, jalankan perintah ini, lalu ketik `/mcp` di Claude Code untuk masuk:
+
+```bash
+claude mcp add --transport http sawala https://mcp.sawala.cloud/mcp
+```
+
+## Coba sekarang
+
+Sebutkan nama organisasi dan proyeknya jika Anda punya lebih dari satu.
+
+- "Tampilkan organisasi dan proyek Sawala saya."
+- "Tampilkan sepuluh entri terbaru dari skema `articles` di proyek website saya."
+- "Tulis draf artikel tentang jam buka kami di Kontena. Jangan diterbitkan dulu."
+- "Rangkum kiriman formulir kontak minggu ini."
+- "Gambar apa saja yang terakhir kami unggah ke Berkasna?"
+
+## Yang bisa dilakukan Claude
+
+| Produk | Yang bisa dibaca | Yang bisa diubah |
+| --- | --- | --- |
+| Akun | Profil, organisasi, dan proyek Anda | Tidak ada |
+| [Kontena](/id/docs/kontena/what-is-kontena) | Skema dan entri, termasuk draf | Membuat, memperbarui, dan menghapus skema serta entri, juga menerbitkan entri atau membatalkan penerbitannya |
+| [Formulir](/id/docs/formulir/what-is-formulir) | Formulir dan kirimannya | Tidak ada |
+| [Berkasna](/id/docs/berkasna/what-is-berkasna) | Daftar dan detail file Anda | Tidak ada |
+
+Ada dua pengaman saat menghapus. Entri yang sudah terbit harus dibatalkan dulu penerbitannya, dan skema yang masih memiliki entri tidak bisa dihapus.
+
+<Callout type="warn">
+**Penghapusan tidak bisa dibatalkan.** Alat yang mengubah atau menghapus sesuatu diberi tanda khusus agar Claude bisa bertanya dulu kepada Anda. Apakah Claude bertanya atau tidak tergantung pada pengaturan izin konektor ini di Claude. Biarkan alat tersebut selalu meminta persetujuan, kecuali Anda benar-benar yakin.
+</Callout>
+
+## Akses dan privasi
+
+- Claude hanya bisa mengakses organisasi yang Anda pilih, dan hanya selama Anda masih menjadi anggotanya. Sawala memeriksanya di setiap permintaan.
+- Data yang dibaca Claude dikirim ke Claude dan diproses sesuai perjanjian Anda dengan Anthropic. Kiriman formulir bisa berisi data pribadi pengunjung Anda, jadi mintalah hanya saat diperlukan.
+- Sawala menerima permintaan yang dibuat Claude, bukan isi percakapan Anda.
+
+Selengkapnya ada di [kebijakan privasi](https://sawala.cloud/privacy-policy) kami.
+
+## Putuskan koneksi atau ganti organisasi
+
+Untuk memutuskan koneksi, buka **Settings → Connectors** di Claude, lalu hapus Sawala Cloud. Untuk mengganti organisasi, putuskan koneksi lalu hubungkan kembali.
+
+## Jika ada masalah
+
+| Yang Anda lihat | Yang perlu dilakukan |
+| --- | --- |
+| "This connection can't use the organization…" | Hubungkan kembali dan pilih organisasi tersebut. Jika tidak ada di pilihan, minta adminnya mengundang Anda. |
+| Organisasi Anda tidak muncul | Pastikan Anda masuk dengan akun Sawala yang benar, lalu hubungkan kembali. |
+| Pesan kesalahan yang menyebut nama field | Nilainya tidak sesuai dengan skema. Minta Claude membaca skemanya dan memperbaiki field itu. |
+| Terlalu banyak permintaan | Tunggu satu menit. Setiap orang bisa membuat 120 panggilan alat per menit. |
+
+Jika Anda lebih suka server lokal dengan token CLI, lihat [CLI & SDK](/id/docs/general-concepts/cli-and-sdk).
