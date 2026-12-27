@@ -22,7 +22,8 @@ Dengan konektor Sawala Cloud, Claude bisa bekerja dengan konten, formulir, dan f
    ```
 
 3. Pilih **Connect**, lalu masuk dengan akun Sawala Anda.
-4. Pilih organisasi yang boleh diakses Claude, paling banyak lima, lalu setujui.
+4. Pilih organisasi yang boleh diakses Claude, paling banyak lima.
+5. Periksa apa saja yang boleh dilakukan Claude, lalu setujui. Agar Claude hanya bisa membaca, hapus centang pada **Create, change, publish and delete your Kontena content**.
 
 Untuk Claude Code, jalankan perintah ini, lalu ketik `/mcp` di Claude Code untuk masuk:
 
@@ -58,20 +59,22 @@ Ada dua pengaman saat menghapus. Entri yang sudah terbit harus dibatalkan dulu p
 ## Akses dan privasi
 
 - Claude hanya bisa mengakses organisasi yang Anda pilih, dan hanya selama Anda masih menjadi anggotanya. Sawala memeriksanya di setiap permintaan.
+- Jika Anda menghapus centang untuk membuat dan mengubah konten, Claude hanya bisa membaca. Sawala menolak setiap perubahan, meskipun Anda memintanya di obrolan.
 - Data yang dibaca Claude dikirim ke Claude dan diproses sesuai perjanjian Anda dengan Anthropic. Kiriman formulir bisa berisi data pribadi pengunjung Anda, jadi mintalah hanya saat diperlukan.
 - Sawala menerima permintaan yang dibuat Claude, bukan isi percakapan Anda.
 
 Selengkapnya ada di [kebijakan privasi](https://sawala.cloud/privacy-policy) kami.
 
-## Putuskan koneksi atau ganti organisasi
+## Putuskan koneksi atau ubah akses
 
-Untuk memutuskan koneksi, buka **Settings → Connectors** di Claude, lalu hapus Sawala Cloud. Untuk mengganti organisasi, putuskan koneksi lalu hubungkan kembali.
+Untuk memutuskan koneksi, buka **Settings → Connectors** di Claude, lalu hapus Sawala Cloud. Untuk mengganti organisasi atau mengubah apa yang boleh dilakukan Claude, putuskan koneksi lalu hubungkan kembali.
 
 ## Jika ada masalah
 
 | Yang Anda lihat | Yang perlu dilakukan |
 | --- | --- |
 | "This connection can't use the organization…" | Hubungkan kembali dan pilih organisasi tersebut. Jika tidak ada di pilihan, minta adminnya mengundang Anda. |
+| "This connection isn't allowed to change Sawala content" atau "…to read Sawala content" | Putuskan koneksi, hubungkan kembali, lalu centang izin tersebut di halaman persetujuan. |
 | Organisasi Anda tidak muncul | Pastikan Anda masuk dengan akun Sawala yang benar, lalu hubungkan kembali. |
 | Pesan kesalahan yang menyebut nama field | Nilainya tidak sesuai dengan skema. Minta Claude membaca skemanya dan memperbaiki field itu. |
 | Terlalu banyak permintaan | Tunggu satu menit. Setiap orang bisa membuat 120 panggilan alat per menit. |

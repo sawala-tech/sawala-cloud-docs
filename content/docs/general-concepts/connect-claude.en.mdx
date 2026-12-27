@@ -22,7 +22,8 @@ The Sawala Cloud connector lets Claude work with your content, forms and files. 
    ```
 
 3. Choose **Connect** and sign in with your Sawala account.
-4. Pick the organizations Claude may use, up to five, and approve.
+4. Pick the organizations Claude may use, up to five.
+5. Check what Claude may do there, then approve. To let Claude only read, untick **Create, change, publish and delete your Kontena content**.
 
 To add it to Claude Code instead, run this command, then type `/mcp` in Claude Code to sign in:
 
@@ -58,20 +59,22 @@ Two safeguards apply to deleting. A published entry must be unpublished first, a
 ## Access and privacy
 
 - Claude can reach only the organizations you picked, and only while you are a member of them. Sawala checks this on every request.
+- If you unticked creating and changing content, Claude can only read. Sawala refuses any change, even when you ask for one in the chat.
 - What Claude reads is sent to Claude and handled under your agreement with Anthropic. Form submissions can contain personal data about your visitors, so ask for them only when you need them.
 - Sawala receives the requests that Claude makes, not your conversation.
 
 Read more in our [privacy policy](https://sawala.cloud/privacy-policy).
 
-## Disconnect or change organizations
+## Disconnect or change access
 
-To disconnect, open **Settings → Connectors** in Claude and remove Sawala Cloud. To change the organizations, disconnect and connect again.
+To disconnect, open **Settings → Connectors** in Claude and remove Sawala Cloud. To change the organizations or what Claude may do, disconnect and connect again.
 
 ## If something goes wrong
 
 | What you see | What to do |
 | --- | --- |
 | "This connection can't use the organization…" | Connect again and pick that organization. If it isn't offered, ask its admin to invite you. |
+| "This connection isn't allowed to change Sawala content" or "…to read Sawala content" | Disconnect, connect again and tick that permission on the approval page. |
 | Your organizations are missing | Check that you signed in with the right Sawala account, then connect again. |
 | An error that names a field | The value doesn't fit the schema. Ask Claude to read the schema and correct the field. |
 | Too many requests | Wait a minute. Each person can make 120 tool calls a minute. |
