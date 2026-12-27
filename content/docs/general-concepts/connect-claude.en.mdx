@@ -1,0 +1,79 @@
+---
+title: Connect Claude to Sawala Cloud
+description: Add the Sawala Cloud connector to Claude, choose which organizations it can use, and manage content, forms and files from a chat.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+The Sawala Cloud connector lets Claude work with your content, forms and files. You sign in with your Sawala account, so there is nothing to install and no key to copy.
+
+## What you need
+
+- A Sawala Cloud account that belongs to at least one organization. See [Accounts & sign-in](/en/docs/general-concepts/accounts-and-sign-in).
+- Claude on the web, on desktop or on mobile, or Claude Code. Your Claude plan must allow custom connectors.
+
+## Connect
+
+1. In Claude, open **Settings → Connectors** and add a custom connector.
+2. Enter this address:
+
+   ```
+   https://mcp.sawala.cloud/mcp
+   ```
+
+3. Choose **Connect** and sign in with your Sawala account.
+4. Pick the organizations Claude may use, up to five, and approve.
+
+To add it to Claude Code instead, run this command, then type `/mcp` in Claude Code to sign in:
+
+```bash
+claude mcp add --transport http sawala https://mcp.sawala.cloud/mcp
+```
+
+## Try it
+
+Name the organization and project if you have more than one.
+
+- "List my Sawala organizations and projects."
+- "Show the ten newest entries of the `articles` schema in my website project."
+- "Write a draft article about our opening hours in Kontena. Don't publish it."
+- "Summarize this week's submissions of the contact form."
+- "Which images did we upload to Berkasna most recently?"
+
+## What Claude can do
+
+| Product | Claude can read | Claude can change |
+| --- | --- | --- |
+| Account | Your profile, organizations and projects | Nothing |
+| [Kontena](/en/docs/kontena/what-is-kontena) | Schemas and entries, including drafts | Create, update and delete schemas and entries, and publish or unpublish entries |
+| [Formulir](/en/docs/formulir/what-is-formulir) | Forms and their submissions | Nothing |
+| [Berkasna](/en/docs/berkasna/what-is-berkasna) | The list and details of your files | Nothing |
+
+Two safeguards apply to deleting. A published entry must be unpublished first, and a schema that still has entries can't be deleted.
+
+<Callout type="warn">
+**Deleting can't be undone.** Tools that change or delete something are marked that way, so that Claude can ask you first. Whether it asks depends on your permission settings for the connector in Claude. Keep those tools on "ask first" unless you are sure.
+</Callout>
+
+## Access and privacy
+
+- Claude can reach only the organizations you picked, and only while you are a member of them. Sawala checks this on every request.
+- What Claude reads is sent to Claude and handled under your agreement with Anthropic. Form submissions can contain personal data about your visitors, so ask for them only when you need them.
+- Sawala receives the requests that Claude makes, not your conversation.
+
+Read more in our [privacy policy](https://sawala.cloud/privacy-policy).
+
+## Disconnect or change organizations
+
+To disconnect, open **Settings → Connectors** in Claude and remove Sawala Cloud. To change the organizations, disconnect and connect again.
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| "This connection can't use the organization…" | Connect again and pick that organization. If it isn't offered, ask its admin to invite you. |
+| Your organizations are missing | Check that you signed in with the right Sawala account, then connect again. |
+| An error that names a field | The value doesn't fit the schema. Ask Claude to read the schema and correct the field. |
+| Too many requests | Wait a minute. Each person can make 120 tool calls a minute. |
+
+If you prefer a local server with a CLI token, see [CLI & SDKs](/en/docs/general-concepts/cli-and-sdk).
