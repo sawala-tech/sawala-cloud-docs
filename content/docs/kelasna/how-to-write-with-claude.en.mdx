@@ -1,0 +1,114 @@
+---
+title: Write a class with Claude
+description: Connect Kelasna to Claude, let it draft a class and place pictures, video and audio, then publish once you have confirmed it.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+With the Kelasna connector, Claude can build a class with you: outline it, write cards and questions, and place files. Everything is saved as a draft. Learners see it only after you confirm that it may be published.
+
+## What you need
+
+- A **Sawala Cloud** account, the one you use for the dashboard. See [Accounts & sign-in](/en/docs/general-concepts/accounts-and-sign-in).
+- Kelasna switched on for your organization. To create a class you must be an organization admin. To change an existing one, being an admin of that class is enough.
+- Claude on the web, on desktop or on mobile. Your Claude plan must allow custom connectors.
+
+<Callout type="warn">
+**Don't sign in with a kelasna.id learner account.** The account for taking classes on kelasna.id is separate from your Sawala Cloud account, even with the same email. The connector's address is mcp.kelasna.id, but the sign-in page is Sawala Cloud's.
+</Callout>
+
+## Connect
+
+1. In Claude, open **Settings → Connectors** and add a custom connector.
+2. Enter this address:
+
+   ```
+   https://mcp.kelasna.id/mcp
+   ```
+
+3. Choose **Connect** and sign in with your Sawala Cloud account.
+4. Pick the organizations Claude may use.
+5. Check the permissions, then approve. Reading, writing and publishing are separate. Untick what you don't want to allow.
+
+This connector is separate from the [Sawala Cloud connector](/en/docs/general-concepts/connect-claude). You can use either one, or both.
+
+## Draft a class
+
+Name the topic, who it is for and how many lessons you want. Name the organization and project too if you have more than one.
+
+- "Draft a Kelasna class about SQL basics for beginners, with five lessons. Show me the outline first."
+- "Write the second lesson. Add a question after every two cards."
+- "Add a JavaScript exercise to card 3."
+- "Card 4 is too long. Split it in two."
+
+Claude gives you a link to the editor in the dashboard each time it saves. Read the result there, because Claude can make mistakes. A class that Claude creates says "Made with the help of AI", which you can change in the dashboard.
+
+Some special exercises can only be made in the dashboard. If a change would lose one, Claude has to ask you first.
+
+## Add pictures, video and audio
+
+Files that you attach to the chat can't be placed in a class. Upload them to [Berkasna](/en/docs/berkasna/what-is-berkasna) first.
+
+1. In Berkasna, make one folder for the class and open it.
+2. Give the files clear names, such as `02-03 variables.mp4` for lesson 2, card 3. Claude goes by names and descriptions, because it can't watch or listen to them.
+3. Upload all files at once. The upload window has two options:
+   - **Prepare videos for the web** converts phone videos so that they play in every browser. Keep the window open until it is done.
+   - **Keep files private** stores the files without a public address.
+4. Ask Claude: "Place the videos from the SQL basics folder in the right lessons. Show me which goes where first."
+5. Open the lesson in the dashboard, check the captions of every video and audio file, and tick **I checked these lines**. A lesson can't be published before that.
+
+| File | Limits |
+| --- | --- |
+| Pictures and the class cover | PNG, JPEG or WebP, at most 5 MB |
+| Video | MP4 with H.264 and AAC sound, at most 60 MB and 3 minutes |
+| Audio | MP3, or M4A with AAC sound, at most 25 MB and 1 hour |
+
+A lesson gets its own copy of video and audio, so you may delete the originals in Berkasna. Pictures aren't copied. If you delete one in Berkasna, it is gone from the class too.
+
+## Publish
+
+Saving never publishes. First choose in the dashboard who can see the class, then ask Claude to publish it.
+
+Lessons and the class are published separately. A published lesson in a class that is still a draft isn't visible to learners. If you want both, say so: "Publish lessons 1 to 3 **and open the class**."
+
+1. Claude checks what is ready and tells you what is still missing.
+2. A form from Kelasna appears. It lists the lessons and who will see them.
+3. Tick **Yes, publish this** and send it. For a class on kelasna.id, type the class title instead.
+
+Nothing is published if you decline or close the form. The same goes if the class or a lesson changed after the check, or if more than 10 minutes have passed. Ask Claude to check again.
+
+## Turn it back into a draft
+
+Claude can't edit a published lesson. Edit it in the dashboard, or ask Claude to turn it into a draft first:
+
+- "Turn lesson 2 back into a draft, so that we can fix it."
+- "Close the SQL basics class for now."
+
+A similar form appears. It says who loses access and how many other people have started. Once you confirm, learners can't open it anymore. Their progress is kept, and it is back when you publish again.
+
+If you only close the class, its lessons stay published. They open again together with the class.
+
+## What stays in the dashboard
+
+- Choosing who can see a class, opening it to kelasna.id and picking its address
+- Checking the captions of video and audio
+- Changing the title, summary, cover or order of a class that is published or announced
+- Deleting and archiving
+- Managing people, seeing learners' progress, and adding materials, writers and checkers
+
+## Access and privacy
+
+- Claude can reach only the organizations you picked, with your own role in each class.
+- Claude can see the names and descriptions of all pictures, video and audio that your organization has in Berkasna. Files from form submissions are left out.
+- What Claude reads is sent to Claude and handled under your agreement with Anthropic. Read more in our [privacy policy](https://sawala.cloud/privacy-policy).
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| "Kelasna is not switched on for this account in this organization" | Check that you signed in with the right Sawala Cloud account and named the right organization. |
+| "This connection can't use the organization…" | Disconnect, connect again and pick that organization. |
+| "This connection can't write" or "…can't publish or unpublish" | Disconnect, connect again and tick that permission. |
+| A video can't be placed | Upload it again with **Prepare videos for the web**, or upload the original in the lesson editor. |
+| The form doesn't appear | Your Claude app may not support it, for example in voice mode. Use a typed chat or the dashboard. |
+| A lesson is published, but learners don't see it | The class is still a draft. Ask Claude to open the class, or choose **Publish** in the dashboard. |
