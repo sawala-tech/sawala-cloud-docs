@@ -40,14 +40,26 @@ Sebutkan topik, pesertanya, dan jumlah pelajarannya. Sebutkan juga nama organisa
 - "Tulis pelajaran kedua. Beri satu pertanyaan setelah setiap dua kartu."
 - "Tambahkan latihan JavaScript di kartu 3."
 - "Kartu 4 terlalu panjang. Pecah menjadi dua."
+- "Tambahkan latihan menyusun layar toko fotokopi di kartu 6."
 
 Claude memberi tautan ke editor di dasbor setiap kali menyimpan. Baca hasilnya di sana, karena Claude bisa keliru. Kelas yang dibuat Claude diberi keterangan "Dibuat dengan bantuan AI", yang bisa Anda ubah di dasbor.
 
-Beberapa latihan khusus hanya bisa dibuat di dasbor. Jika perubahan akan menghilangkan latihan seperti itu, Claude harus bertanya dulu kepada Anda.
+Claude juga bisa menambahkan latihan simulasi: menyusun layar ponsel, merilis kode di terminal, melihat-lihat server, dan mengobrol dengan AI simulasi. Masing-masing memakai satu cerita yang tetap, sama seperti di dasbor. Hanya latihan API yang masih harus dibuat di dasbor. Jika perubahan akan menghilangkan latihan seperti itu, Claude harus bertanya dulu kepada Anda.
 
 ## Tambahkan gambar, video, dan audio
 
-File yang Anda lampirkan di obrolan tidak bisa dipasang ke kelas. Unggah dulu filenya ke [Berkasna](/id/docs/berkasna/what-is-berkasna).
+Semua file masuk lewat [Berkasna](/id/docs/berkasna/what-is-berkasna). Anda bisa mengunggahnya sendiri di sana, atau meminta Claude mengunggahnya jika Claude bisa menjalankan perintah.
+
+### Minta Claude mengunggah
+
+Cara ini berfungsi di Claude Code dan di utas proyek, jika filenya juga ada di sana. Minta: "Unggah semua gambar di folder `gambar` ke folder baru di Berkasna, lalu pasang di kartunya." Claude bisa mengirim puluhan file sekaligus.
+
+- Claude harus boleh mengakses `mcp.kelasna.id`. Jika Claude bilang alamat itu diblokir, tambahkan ke domain yang diizinkan di pengaturan jaringan Claude atau lingkungan yang Anda pakai.
+- Obrolan biasa hanya bisa melakukannya jika bisa menjalankan kode dan boleh mengakses alamat itu. Jika tidak, unggah sendiri filenya.
+- Video ponsel harus dikonversi dulu. Claude bisa melakukannya jika ffmpeg tersedia. Jika tidak, unggah sendiri dengan pilihan di bawah.
+- Claude tidak bisa menghapus file di Berkasna.
+
+### Unggah sendiri
 
 1. Di Berkasna, buat satu folder untuk kelas ini, lalu buka folder itu.
 2. Beri nama file yang jelas, misalnya `02-03 variabel.mp4` untuk pelajaran 2, kartu 3. Claude memilih file dari nama dan keterangannya, karena tidak bisa menonton atau mendengarkannya.
@@ -74,6 +86,8 @@ Pelajaran dan kelas diterbitkan sendiri-sendiri. Pelajaran yang terbit di dalam 
 1. Claude memeriksa apa yang sudah siap, lalu menyebutkan apa yang masih kurang.
 2. Sebuah formulir berbahasa Inggris dari Kelasna muncul. Isinya daftar pelajaran dan siapa yang akan melihatnya.
 3. Centang **Yes, publish this**, lalu kirim formulirnya. Tanpa centang, tidak ada yang terbit. Untuk kelas di kelasna.id, ketik judul kelasnya.
+
+Segera jawab formulirnya. Di Claude Code versi web dan di utas proyek, formulir bisa tertutup sendiri setelah satu menit, sedangkan di obrolan setelah satu setengah menit atau lebih. Jika itu terjadi, minta Claude menampilkannya lagi.
 
 Tidak ada yang terbit jika Anda menolak atau menutup formulirnya. Hal yang sama berlaku jika kelas atau pelajarannya berubah setelah diperiksa, atau jika sudah lewat 10 menit. Minta Claude memeriksanya lagi.
 
@@ -111,5 +125,7 @@ Jika Anda hanya menutup kelasnya, pelajarannya tetap berstatus terbit. Semuanya 
 | "This connection can't write" atau "…can't publish or unpublish" | Putuskan koneksi, hubungkan kembali, lalu centang izin tersebut. |
 | Video tidak bisa dipasang | Unggah lagi dengan **Prepare videos for the web**, atau unggah file aslinya langsung di editor pelajaran. |
 | Formulirnya tidak muncul | Aplikasi Claude Anda mungkin belum mendukungnya, misalnya dalam mode suara. Pakai obrolan biasa atau dasbor. |
+| Formulirnya tertutup sebelum Anda jawab | Claude menutupnya setelah beberapa saat. Minta Claude menampilkannya lagi. |
+| Claude tidak bisa mengakses mcp.kelasna.id untuk mengunggah | Izinkan alamat itu di pengaturan jaringan Claude, atau unggah sendiri filenya di Berkasna. |
 | Formulirnya sudah dikirim, tetapi tidak ada yang berubah | Kotaknya belum dicentang. Minta Claude menampilkan formulirnya lagi, centang kotaknya, lalu kirim. |
 | Pelajaran terbit, tetapi peserta tidak melihatnya | Kelasnya masih draf. Minta Claude membuka kelasnya, atau pilih **Terbitkan** di dasbor. |

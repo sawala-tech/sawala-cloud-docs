@@ -40,14 +40,26 @@ Name the topic, who it is for and how many lessons you want. Name the organizati
 - "Write the second lesson. Add a question after every two cards."
 - "Add a JavaScript exercise to card 3."
 - "Card 4 is too long. Split it in two."
+- "Add an exercise to card 6 where learners arrange the screen of the photocopy shop."
 
 Claude gives you a link to the editor in the dashboard each time it saves. Read the result there, because Claude can make mistakes. A class that Claude creates says "Made with the help of AI", which you can change in the dashboard.
 
-Some special exercises can only be made in the dashboard. If a change would lose one, Claude has to ask you first.
+Claude can also add the simulated exercises: arranging a phone screen, releasing code in a terminal, looking around on a server, and chatting with a simulated AI. Each plays in one fixed story, just as in the dashboard. Only the practice API still has to be made in the dashboard. If a change would lose one, Claude has to ask you first.
 
 ## Add pictures, video and audio
 
-Files that you attach to the chat can't be placed in a class. Upload them to [Berkasna](/en/docs/berkasna/what-is-berkasna) first.
+Every file goes through [Berkasna](/en/docs/berkasna/what-is-berkasna). You can upload it there yourself, or let Claude do it where Claude can run commands.
+
+### Let Claude upload
+
+This works in Claude Code and in project threads, when the files are there too. Ask: "Upload all pictures in the `gambar` folder to a new folder in Berkasna, then place them on the cards." Claude sends dozens of files at once.
+
+- Claude must be allowed to reach `mcp.kelasna.id`. If it says the address is blocked, add it to the allowed domains in the network settings of Claude or of the environment that you use.
+- A chat can only do this if it can run code and may reach that address. Otherwise, upload the files yourself.
+- Phone videos must be converted first. Claude can do that if ffmpeg is available. If not, upload them yourself with the option below.
+- Claude can't delete files in Berkasna.
+
+### Upload yourself
 
 1. In Berkasna, make one folder for the class and open it.
 2. Give the files clear names, such as `02-03 variables.mp4` for lesson 2, card 3. Claude goes by names and descriptions, because it can't watch or listen to them.
@@ -74,6 +86,8 @@ Lessons and the class are published separately. A published lesson in a class th
 1. Claude checks what is ready and tells you what is still missing.
 2. A form from Kelasna appears. It lists the lessons and who will see them.
 3. Tick **Yes, publish this**, then send the form. Without the tick, nothing is published. For a class on kelasna.id, type the class title instead.
+
+Answer the form soon. In Claude Code on the web and in project threads it can close by itself after one minute, in a chat after a minute and a half or more. Ask Claude to show it again if that happens.
 
 Nothing is published if you decline or close the form. The same goes if the class or a lesson changed after the check, or if more than 10 minutes have passed. Ask Claude to check again.
 
@@ -111,5 +125,7 @@ If you only close the class, its lessons stay published. They open again togethe
 | "This connection can't write" or "…can't publish or unpublish" | Disconnect, connect again and tick that permission. |
 | A video can't be placed | Upload it again with **Prepare videos for the web**, or upload the original in the lesson editor. |
 | The form doesn't appear | Your Claude app may not support it, for example in voice mode. Use a typed chat or the dashboard. |
+| The form closed before you answered | Claude closes it after a while. Ask Claude to show it again. |
+| Claude can't reach mcp.kelasna.id to upload | Allow that address in the network settings of Claude, or upload the files in Berkasna yourself. |
 | You sent the form, but nothing changed | The box wasn't ticked. Ask Claude to show the form again, tick the box, then send it. |
 | A lesson is published, but learners don't see it | The class is still a draft. Ask Claude to open the class, or choose **Publish** in the dashboard. |
