@@ -1,0 +1,114 @@
+---
+title: Menulis kelas dengan Claude
+description: Hubungkan Kelasna ke Claude, minta Claude menyusun draf kelas, menaruh gambar, video, dan audio, lalu terbitkan setelah Anda menyetujuinya.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+Dengan konektor Kelasna, Claude bisa menyusun kelas bersama Anda: membuat kerangka, menulis kartu dan pertanyaan, serta menaruh file. Semuanya disimpan sebagai draf. Peserta baru melihatnya setelah Anda menyetujui penerbitannya.
+
+## Yang Anda perlukan
+
+- Akun **Sawala Cloud**, yaitu akun yang Anda pakai untuk masuk ke dasbor. Lihat [Akun & cara masuk](/id/docs/general-concepts/accounts-and-sign-in).
+- Kelasna yang sudah aktif di organisasi Anda. Untuk membuat kelas baru, Anda harus menjadi admin organisasi. Untuk mengubah kelas yang sudah ada, cukup menjadi admin kelas itu.
+- Claude di web, desktop, atau ponsel. Paket Claude Anda harus mendukung konektor kustom.
+
+<Callout type="warn">
+**Jangan masuk dengan akun peserta kelasna.id.** Akun untuk mengikuti kelas di kelasna.id terpisah dari akun Sawala Cloud, meskipun emailnya sama. Alamat konektornya memang mcp.kelasna.id, tetapi halaman masuknya adalah halaman Sawala Cloud.
+</Callout>
+
+## Hubungkan
+
+1. Di Claude, buka **Settings → Connectors**, lalu tambahkan konektor kustom.
+2. Masukkan alamat ini:
+
+   ```
+   https://mcp.kelasna.id/mcp
+   ```
+
+3. Pilih **Connect**, lalu masuk dengan akun Sawala Cloud Anda.
+4. Pilih organisasi yang boleh diakses Claude.
+5. Periksa izinnya, lalu setujui. Membaca, menulis, dan menerbitkan adalah izin terpisah. Hapus centang pada izin yang tidak ingin Anda berikan.
+
+Konektor ini terpisah dari [konektor Sawala Cloud](/id/docs/general-concepts/connect-claude). Anda bisa memakai salah satu atau keduanya.
+
+## Buat draf kelas
+
+Sebutkan topik, pesertanya, dan jumlah pelajarannya. Sebutkan juga nama organisasi dan proyeknya jika Anda punya lebih dari satu.
+
+- "Buat draf kelas di Kelasna tentang dasar SQL untuk pemula, lima pelajaran. Tunjukkan kerangkanya dulu."
+- "Tulis pelajaran kedua. Beri satu pertanyaan setelah setiap dua kartu."
+- "Tambahkan latihan JavaScript di kartu 3."
+- "Kartu 4 terlalu panjang. Pecah menjadi dua."
+
+Claude memberi tautan ke editor di dasbor setiap kali menyimpan. Baca hasilnya di sana, karena Claude bisa keliru. Kelas yang dibuat Claude diberi keterangan "Dibuat dengan bantuan AI", yang bisa Anda ubah di dasbor.
+
+Beberapa latihan khusus hanya bisa dibuat di dasbor. Jika perubahan akan menghilangkan latihan seperti itu, Claude harus bertanya dulu kepada Anda.
+
+## Tambahkan gambar, video, dan audio
+
+File yang Anda lampirkan di obrolan tidak bisa dipasang ke kelas. Unggah dulu filenya ke [Berkasna](/id/docs/berkasna/what-is-berkasna).
+
+1. Di Berkasna, buat satu folder untuk kelas ini, lalu buka folder itu.
+2. Beri nama file yang jelas, misalnya `02-03 variabel.mp4` untuk pelajaran 2, kartu 3. Claude memilih file dari nama dan keterangannya, karena tidak bisa menonton atau mendengarkannya.
+3. Unggah semua filenya sekaligus. Di jendela unggah ada dua pilihan:
+   - **Prepare videos for the web** mengubah video ponsel agar bisa diputar di semua peramban. Biarkan jendelanya terbuka sampai selesai.
+   - **Keep files private** menyimpan file tanpa alamat publik.
+4. Minta Claude: "Pasang video dari folder Dasar SQL ke pelajaran yang sesuai. Tunjukkan pasangannya dulu."
+5. Buka pelajarannya di dasbor, periksa teks setiap video dan audio, lalu centang **Teksnya sudah saya periksa**. Pelajaran tidak bisa diterbitkan sebelum itu.
+
+| File | Batasnya |
+| --- | --- |
+| Gambar dan sampul kelas | PNG, JPEG, atau WebP, paling besar 5 MB |
+| Video | MP4 dengan H.264 dan suara AAC, paling besar 60 MB dan paling lama 3 menit |
+| Audio | MP3, atau M4A dengan suara AAC, paling besar 25 MB dan paling lama 1 jam |
+
+Video dan audio disalin ke pelajaran, jadi file aslinya di Berkasna boleh dihapus. Gambar tidak disalin. Jika gambarnya dihapus dari Berkasna, gambar itu juga hilang dari kelas.
+
+## Terbitkan
+
+Menyimpan tidak pernah menerbitkan. Tentukan dulu di dasbor siapa yang bisa melihat kelas ini, lalu minta Claude menerbitkannya.
+
+Pelajaran dan kelas diterbitkan sendiri-sendiri. Pelajaran yang terbit di dalam kelas yang masih draf belum terlihat oleh peserta. Jika Anda ingin keduanya, katakan: "Terbitkan pelajaran 1 sampai 3 **dan buka kelasnya**."
+
+1. Claude memeriksa apa yang sudah siap, lalu menyebutkan apa yang masih kurang.
+2. Sebuah formulir berbahasa Inggris dari Kelasna muncul. Isinya daftar pelajaran dan siapa yang akan melihatnya.
+3. Centang **Yes, publish this**, lalu kirim. Untuk kelas di kelasna.id, ketik judul kelasnya.
+
+Tidak ada yang terbit jika Anda menolak atau menutup formulirnya. Hal yang sama berlaku jika kelas atau pelajarannya berubah setelah diperiksa, atau jika sudah lewat 10 menit. Minta Claude memeriksanya lagi.
+
+## Jadikan draf lagi
+
+Claude tidak bisa mengubah pelajaran yang sudah terbit. Ubah di dasbor, atau minta Claude menjadikannya draf dulu:
+
+- "Jadikan pelajaran 2 draf lagi, supaya bisa kita perbaiki."
+- "Tutup kelas Dasar SQL untuk sementara."
+
+Formulir yang serupa muncul. Isinya siapa yang kehilangan akses dan berapa orang lain yang sudah mulai belajar. Setelah Anda setuju, peserta langsung tidak bisa membukanya. Kemajuan mereka tetap tersimpan dan kembali setelah Anda menerbitkannya lagi.
+
+Jika Anda hanya menutup kelasnya, pelajarannya tetap berstatus terbit. Semuanya terbuka lagi bersama kelasnya.
+
+## Yang tetap dilakukan di dasbor
+
+- Menentukan siapa yang bisa melihat kelas, membuka kelas untuk kelasna.id, dan memilih alamatnya
+- Memeriksa teks video dan audio
+- Mengubah judul, ringkasan, sampul, atau urutan kelas yang sudah terbit atau diumumkan
+- Menghapus atau mengarsipkan
+- Mengatur orang, melihat kemajuan peserta, serta mengisi materi, penulis, dan pemeriksa
+
+## Akses dan privasi
+
+- Claude hanya bisa mengakses organisasi yang Anda pilih, dengan peran Anda sendiri di setiap kelas.
+- Claude bisa melihat nama dan keterangan semua gambar, video, dan audio organisasi Anda di Berkasna. File dari kiriman formulir tidak ikut terlihat.
+- Yang dibaca Claude dikirim ke Claude dan diproses sesuai perjanjian Anda dengan Anthropic. Selengkapnya ada di [kebijakan privasi](https://sawala.cloud/privacy-policy) kami.
+
+## Jika ada masalah
+
+| Yang Anda lihat | Yang perlu dilakukan |
+| --- | --- |
+| "Kelasna is not switched on for this account in this organization" | Pastikan Anda masuk dengan akun Sawala Cloud yang benar dan memilih organisasi yang tepat. |
+| "This connection can't use the organization…" | Putuskan koneksi, hubungkan kembali, lalu pilih organisasi itu. |
+| "This connection can't write" atau "…can't publish or unpublish" | Putuskan koneksi, hubungkan kembali, lalu centang izin tersebut. |
+| Video tidak bisa dipasang | Unggah lagi dengan **Prepare videos for the web**, atau unggah file aslinya langsung di editor pelajaran. |
+| Formulirnya tidak muncul | Aplikasi Claude Anda mungkin belum mendukungnya, misalnya dalam mode suara. Pakai obrolan biasa atau dasbor. |
+| Pelajaran terbit, tetapi peserta tidak melihatnya | Kelasnya masih draf. Minta Claude membuka kelasnya, atau pilih **Terbitkan** di dasbor. |
