@@ -67,7 +67,7 @@ This works in Claude Code and in project threads, when the files are there too. 
    - **Prepare videos for the web** converts phone videos so that they play in every browser. Keep the window open until it is done.
    - **Keep files private** stores the files without a public address.
 4. Ask Claude: "Place the videos from the SQL basics folder in the right lessons. Show me which goes where first."
-5. Open the lesson in the dashboard, check the captions of every video and audio file, and tick **I checked these lines**. A lesson can't be published before that.
+5. Check the captions of every video and audio file. A lesson can't be published before that.
 
 | File | Limits |
 | --- | --- |
@@ -76,6 +76,14 @@ This works in Claude Code and in project threads, when the files are there too. 
 | Audio | MP3, or M4A with AAC sound, at most 25 MB and 1 hour |
 
 A lesson gets its own copy of video and audio, so you may delete the originals in Berkasna. Pictures aren't copied. If you delete one in Berkasna, it is gone from the class too.
+
+### Check the captions
+
+1. Ask Claude: "Make captions for the video in lesson 2, then correct the terms that are wrong." Claude makes a draft for files up to 5 minutes and tells you what it corrected.
+2. Play the video in the dashboard while you read the captions. Claude can't hear, so you make sure that they are right.
+3. Tell Claude that you played it. A form with all lines appears. Tick the box, then send it.
+
+You can also do it in the lesson editor: check the lines, then tick **I checked these lines**. Do that for long audio, because its captions don't fit in a form.
 
 ## Publish
 
@@ -103,9 +111,18 @@ Is the class already published for chosen people? Say: "Open the SQL basics clas
 
 To take a class off kelasna.id, change who can open it in the dashboard.
 
+## Change what is published
+
+Claude can correct the text of a published class while it stays open: the title, summary, card text, answers of questions, and links under extra materials. For example: "In lesson 2, change 'column' to 'field'."
+
+1. Claude shows you the old and the new text.
+2. A form with the same texts appears. Tick **Yes, change this text**, then send it. Learners see the new text at once and keep their progress.
+
+A form holds about 4,000 characters, so large changes go in parts. Adding or removing cards, and changing pictures, videos or code, still happens in the dashboard, or after you turn the lesson back into a draft.
+
 ## Turn it back into a draft
 
-Claude can't edit a published lesson. Edit it in the dashboard, or ask Claude to turn it into a draft first:
+For larger changes, ask Claude to turn the lesson into a draft first:
 
 - "Turn lesson 2 back into a draft, so that we can fix it."
 - "Close the SQL basics class for now."
@@ -117,10 +134,10 @@ If you only close the class, its lessons stay published. They open again togethe
 ## What stays in the dashboard
 
 - Choosing the people or the whole organization who can open a class, and taking a class off kelasna.id
-- Checking the captions of video and audio
-- Changing the title, summary, cover or order of a class that is published or announced
+- Playing video and audio to check the captions
+- Changing the cover or order of a class that is published or announced
 - Deleting and archiving
-- Managing people, seeing learners' progress, and adding materials, writers and checkers
+- Managing people, seeing learners' progress, uploading PDFs, and adding writers and checkers
 
 ## Access and privacy
 
