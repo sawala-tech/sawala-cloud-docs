@@ -67,7 +67,7 @@ Cara ini berfungsi di Claude Code dan di utas proyek, jika filenya juga ada di s
    - **Prepare videos for the web** mengubah video ponsel agar bisa diputar di semua peramban. Biarkan jendelanya terbuka sampai selesai.
    - **Keep files private** menyimpan file tanpa alamat publik.
 4. Minta Claude: "Pasang video dari folder Dasar SQL ke pelajaran yang sesuai. Tunjukkan pasangannya dulu."
-5. Buka pelajarannya di dasbor, periksa teks setiap video dan audio, lalu centang **Teksnya sudah saya periksa**. Pelajaran tidak bisa diterbitkan sebelum itu.
+5. Periksa teks setiap video dan audio. Pelajaran tidak bisa diterbitkan sebelum itu.
 
 | File | Batasnya |
 | --- | --- |
@@ -76,6 +76,14 @@ Cara ini berfungsi di Claude Code dan di utas proyek, jika filenya juga ada di s
 | Audio | MP3, atau M4A dengan suara AAC, paling besar 25 MB dan paling lama 1 jam |
 
 Video dan audio disalin ke pelajaran, jadi file aslinya di Berkasna boleh dihapus. Gambar tidak disalin. Jika gambarnya dihapus dari Berkasna, gambar itu juga hilang dari kelas.
+
+### Periksa teks video dan audio
+
+1. Minta Claude: "Buat teks untuk video di pelajaran 2, lalu perbaiki istilah yang salah." Claude membuat draf untuk file sampai 5 menit dan menyebutkan apa yang diperbaiki.
+2. Putar videonya di dasbor sambil membaca teksnya. Claude tidak bisa mendengar, jadi Anda yang memastikan teksnya benar.
+3. Katakan bahwa Anda sudah memutarnya. Formulir berisi semua baris teks akan muncul. Centang kotaknya, lalu kirim.
+
+Anda juga bisa melakukannya langsung di editor pelajaran: periksa teksnya, lalu centang **Teksnya sudah saya periksa**. Pakai cara ini untuk audio yang panjang, karena teksnya tidak muat di formulir.
 
 ## Terbitkan
 
@@ -103,9 +111,18 @@ Kelasnya sudah terbit untuk orang tertentu? Katakan: "Buka kelas Dasar SQL untuk
 
 Untuk menarik kelas dari kelasna.id, ubah siapa yang bisa membukanya di dasbor.
 
+## Ubah yang sudah terbit
+
+Claude bisa memperbaiki teks kelas yang sudah terbit tanpa menutupnya: judul, ringkasan, teks kartu, jawaban soal, dan tautan materi tambahan. Misalnya: "Di pelajaran 2, ganti 'kolom' menjadi 'field'."
+
+1. Claude menunjukkan teks lama dan teks baru.
+2. Formulir dengan isi yang sama muncul. Centang **Yes, change this text**, lalu kirim. Peserta langsung melihat teks barunya, dan kemajuan mereka tetap tersimpan.
+
+Satu formulir memuat sekitar 4.000 karakter, jadi perubahan besar dilakukan bertahap. Menambah atau menghapus kartu serta mengganti gambar, video, atau kode tetap dilakukan di dasbor, atau setelah pelajarannya dijadikan draf.
+
 ## Jadikan draf lagi
 
-Claude tidak bisa mengubah pelajaran yang sudah terbit. Ubah di dasbor, atau minta Claude menjadikannya draf dulu:
+Untuk perubahan yang lebih besar, minta Claude menjadikan pelajarannya draf dulu:
 
 - "Jadikan pelajaran 2 draf lagi, supaya bisa kita perbaiki."
 - "Tutup kelas Dasar SQL untuk sementara."
@@ -117,10 +134,10 @@ Jika Anda hanya menutup kelasnya, pelajarannya tetap berstatus terbit. Semuanya 
 ## Yang tetap dilakukan di dasbor
 
 - Memilih orang atau seluruh organisasi yang bisa membuka kelas, dan menarik kelas dari kelasna.id
-- Memeriksa teks video dan audio
-- Mengubah judul, ringkasan, sampul, atau urutan kelas yang sudah terbit atau diumumkan
+- Memutar video dan audio untuk memeriksa teksnya
+- Mengubah sampul atau urutan kelas yang sudah terbit atau diumumkan
 - Menghapus atau mengarsipkan
-- Mengatur orang, melihat kemajuan peserta, serta mengisi materi, penulis, dan pemeriksa
+- Mengatur orang, melihat kemajuan peserta, serta mengunggah PDF dan mengisi penulis dan pemeriksa
 
 ## Akses dan privasi
 
