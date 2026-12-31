@@ -74,8 +74,9 @@ This works in Claude Code and in project threads, when the files are there too. 
 | Pictures and the class cover | PNG, JPEG or WebP, at most 5 MB |
 | Video | MP4 with H.264 and AAC sound, at most 60 MB and 3 minutes |
 | Audio | MP3, or M4A with AAC sound, at most 25 MB and 1 hour |
+| PDF for the extra materials | At most 10 MB |
 
-A lesson gets its own copy of video and audio, so you may delete the originals in Berkasna. Pictures aren't copied. If you delete one in Berkasna, it is gone from the class too.
+A lesson gets its own copy of video and audio, so you may delete the originals in Berkasna. Pictures and PDFs aren't copied. If you delete one in Berkasna, it is gone from the class too.
 
 ### Check the captions
 
@@ -111,12 +112,25 @@ Is the class already published for chosen people? Say: "Open the SQL basics clas
 
 To take a class off kelasna.id, change who can open it in the dashboard.
 
+## Add who made the class and PDFs
+
+On kelasna.id, a class shows who wrote it, who checked it, and extra materials such as a PDF or a link. Claude can fill these in for a draft and for a class that is already published.
+
+- "Name Rina as the writer of the SQL basics class. Budi checked it on 30 December 2026."
+- "Add `cheat-sheet.pdf` to the extra materials of the SQL basics class."
+
+A form shows what was there and what will be there. Tick **Yes, make this change**, then send it. If the class is open on kelasna.id, visitors see it at once.
+
+- Name someone as a checker only if that person read every lesson and made sure that it is right. A class can have up to 10 checkers and one date for the check.
+- For a name that opens a profile page, first add the person under **Profile** in the dashboard. Claude can also use a name without a page, and the form says so.
+- Anyone on kelasna.id can download the PDF, even if the file is private in Berkasna.
+
 ## Change what is published
 
 Claude can correct the text of a published class while it stays open: the title, summary, card text, answers of questions, and links under extra materials. For example: "In lesson 2, change 'column' to 'field'."
 
 1. Claude shows you the old and the new text.
-2. A form with the same texts appears. Tick **Yes, change this text**, then send it. Learners see the new text at once and keep their progress.
+2. A form with the same texts appears. Tick **Yes, make this change**, then send it. Learners see the new text at once and keep their progress.
 
 A form holds about 4,000 characters, so large changes go in parts. Adding or removing cards, and changing pictures, videos or code, still happens in the dashboard, or after you turn the lesson back into a draft.
 
@@ -137,12 +151,12 @@ If you only close the class, its lessons stay published. They open again togethe
 - Playing video and audio to check the captions
 - Changing the cover or order of a class that is published or announced
 - Deleting and archiving. A class can be deleted only after you archive it. That also deletes the progress of its learners, and it cannot be undone.
-- Managing people, seeing learners' progress, uploading PDFs, and adding writers and checkers
+- Managing people and their profile pages, and seeing learners' progress
 
 ## Access and privacy
 
 - Claude can reach only the organizations you picked, with your own role in each class.
-- Claude can see the names and descriptions of all pictures, video and audio that your organization has in Berkasna. Files from form submissions are left out.
+- Claude can see the names and descriptions of all pictures, video, audio and PDFs that your organization has in Berkasna. Files from form submissions are left out.
 - What Claude reads is sent to Claude and handled under your agreement with Anthropic. Read more in our [privacy policy](https://sawala.cloud/privacy-policy).
 
 ## If something goes wrong
