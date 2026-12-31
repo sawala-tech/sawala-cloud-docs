@@ -1,0 +1,57 @@
+---
+title: View your Kodena sites with Claude
+description: Add the Kodena connector to Claude to see sites, domains, deployments and logs in a chat, without being able to change them.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+With the Kodena connector, Claude can look at your organization's sites and help you find the cause of a problem. It can only look. Claude can't deploy, change settings or delete a site.
+
+It is separate from the [Sawala Cloud connector](/en/docs/general-concepts/connect-claude) for content, forms and files. You can use both.
+
+## Connect
+
+1. In Claude, open **Settings → Connectors** and add a custom connector.
+2. Enter this address:
+
+   ```
+   https://mcp.kodena.id/mcp
+   ```
+
+3. Choose **Connect** and sign in with your Sawala account.
+4. Pick the organization that owns the site.
+5. Approve the permission to view your Kodena sites.
+
+For Claude Code, run this command, then type `/mcp` to sign in:
+
+```bash
+claude mcp add --transport http kodena https://mcp.kodena.id/mcp
+```
+
+## Try it
+
+- "Which sites do we have in the website project?"
+- "Is the domain of the site `web` active?"
+- "When was `web` last deployed, and by whom?"
+- "The site `web` shows an error. Check the logs of the last hour."
+
+## What Claude can see
+
+| Part | What it shows |
+| --- | --- |
+| Sites | Address, type, size, GitHub repository, and the names of variables and secrets |
+| Domain | Status of the domain and its certificate, and the DNS record it needs |
+| Deployments | The last 50 successful deployments: when, by whom, from where and how large |
+| Logs | Up to 200 lines from the last 3 days, if logs are switched on for the site |
+
+The values of variables and secrets are never shown, and neither is your site's code.
+
+Kodena has recorded deployments only since this connector was made. Earlier ones can't be shown.
+
+<Callout type="warn">
+**Logs can hold data of your visitors.** That depends on what your site writes to them, such as a name or an email address. Ask for logs only when you need them.
+</Callout>
+
+## Disconnect
+
+Remove the Kodena connector in Claude's connector settings. To add an organization, disconnect and connect again.

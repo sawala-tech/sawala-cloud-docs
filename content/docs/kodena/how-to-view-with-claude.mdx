@@ -1,0 +1,57 @@
+---
+title: Pantau situs Kodena lewat Claude
+description: Tambahkan konektor Kodena ke Claude untuk melihat situs, domain, deployment, dan log lewat obrolan, tanpa bisa mengubahnya.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+Dengan konektor Kodena, Claude bisa melihat situs organisasi Anda dan membantu mencari penyebab masalah. Konektor ini hanya bisa melihat. Claude tidak bisa melakukan deploy, mengubah pengaturan, atau menghapus situs.
+
+Konektor ini terpisah dari [konektor Sawala Cloud](/id/docs/general-concepts/connect-claude) untuk konten, formulir, dan file. Anda bisa memakai keduanya.
+
+## Hubungkan
+
+1. Di Claude, buka **Settings → Connectors**, lalu tambahkan konektor kustom.
+2. Masukkan alamat ini:
+
+   ```
+   https://mcp.kodena.id/mcp
+   ```
+
+3. Pilih **Connect**, lalu masuk dengan akun Sawala Anda.
+4. Pilih organisasi yang memiliki situsnya.
+5. Setujui izin untuk melihat situs Kodena.
+
+Untuk Claude Code, jalankan perintah ini, lalu ketik `/mcp` untuk masuk:
+
+```bash
+claude mcp add --transport http kodena https://mcp.kodena.id/mcp
+```
+
+## Coba sekarang
+
+- "Situs apa saja yang ada di proyek website kami?"
+- "Apakah domain situs `web` sudah aktif?"
+- "Kapan situs `web` terakhir di-deploy, dan oleh siapa?"
+- "Situs `web` menampilkan error. Periksa log satu jam terakhir."
+
+## Yang bisa dilihat Claude
+
+| Bagian | Isinya |
+| --- | --- |
+| Situs | Alamat, jenis, ukuran, repositori GitHub, serta nama variabel dan secret |
+| Domain | Status domain dan sertifikat, serta catatan DNS yang diperlukan |
+| Deployment | 50 deployment terakhir yang berhasil: waktu, orang, asal, dan ukuran |
+| Log | Hingga 200 baris dari 3 hari terakhir, jika log diaktifkan untuk situs itu |
+
+Nilai variabel dan secret tidak pernah ditampilkan, begitu juga kode situs Anda.
+
+Kodena baru mencatat deployment sejak konektor ini dibuat. Deployment sebelumnya tidak bisa ditampilkan.
+
+<Callout type="warn">
+**Log bisa berisi data pengunjung.** Isinya tergantung pada apa yang ditulis situs Anda, misalnya nama atau alamat email. Mintalah log hanya saat diperlukan.
+</Callout>
+
+## Putuskan sambungan
+
+Hapus konektor Kodena di pengaturan konektor Claude. Untuk menambah organisasi, putuskan lalu hubungkan lagi.
