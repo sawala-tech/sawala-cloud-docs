@@ -74,8 +74,9 @@ Cara ini berfungsi di Claude Code dan di utas proyek, jika filenya juga ada di s
 | Gambar dan sampul kelas | PNG, JPEG, atau WebP, paling besar 5 MB |
 | Video | MP4 dengan H.264 dan suara AAC, paling besar 60 MB dan paling lama 3 menit |
 | Audio | MP3, atau M4A dengan suara AAC, paling besar 25 MB dan paling lama 1 jam |
+| PDF untuk materi tambahan | Paling besar 10 MB |
 
-Video dan audio disalin ke pelajaran, jadi file aslinya di Berkasna boleh dihapus. Gambar tidak disalin. Jika gambarnya dihapus dari Berkasna, gambar itu juga hilang dari kelas.
+Video dan audio disalin ke pelajaran, jadi file aslinya di Berkasna boleh dihapus. Gambar dan PDF tidak disalin. Jika dihapus dari Berkasna, file itu juga hilang dari kelas.
 
 ### Periksa teks video dan audio
 
@@ -111,12 +112,25 @@ Kelasnya sudah terbit untuk orang tertentu? Katakan: "Buka kelas Dasar SQL untuk
 
 Untuk menarik kelas dari kelasna.id, ubah siapa yang bisa membukanya di dasbor.
 
+## Isi pembuat kelas dan PDF
+
+Di kelasna.id, halaman kelas menampilkan penulis, pemeriksa, dan materi tambahan seperti PDF atau tautan. Claude bisa mengisinya, baik di kelas yang masih draf maupun yang sudah terbit.
+
+- "Cantumkan Rina sebagai penulis kelas Dasar SQL. Budi memeriksanya pada 30 Desember 2026."
+- "Tambahkan `lembar-saku.pdf` ke materi tambahan kelas Dasar SQL."
+
+Formulir menunjukkan isi yang lama dan yang baru. Centang **Yes, make this change**, lalu kirim. Jika kelasnya sudah terbuka di kelasna.id, pengunjung langsung melihatnya.
+
+- Cantumkan seseorang sebagai pemeriksa hanya jika orang itu sudah membaca semua pelajaran dan memastikan isinya benar. Satu kelas bisa punya sampai 10 pemeriksa dengan satu tanggal pemeriksaan.
+- Supaya namanya membuka halaman profil, tambahkan dulu orangnya di menu **Profil** di dasbor. Claude juga bisa memakai nama tanpa halaman profil, dan formulirnya akan menyebutkan itu.
+- Siapa saja di kelasna.id bisa mengunduh PDF-nya, meskipun filenya privat di Berkasna.
+
 ## Ubah yang sudah terbit
 
 Claude bisa memperbaiki teks kelas yang sudah terbit tanpa menutupnya: judul, ringkasan, teks kartu, jawaban soal, dan tautan materi tambahan. Misalnya: "Di pelajaran 2, ganti 'kolom' menjadi 'field'."
 
 1. Claude menunjukkan teks lama dan teks baru.
-2. Formulir dengan isi yang sama muncul. Centang **Yes, change this text**, lalu kirim. Peserta langsung melihat teks barunya, dan kemajuan mereka tetap tersimpan.
+2. Formulir dengan isi yang sama muncul. Centang **Yes, make this change**, lalu kirim. Peserta langsung melihat teks barunya, dan kemajuan mereka tetap tersimpan.
 
 Satu formulir memuat sekitar 4.000 karakter, jadi perubahan besar dilakukan bertahap. Menambah atau menghapus kartu serta mengganti gambar, video, atau kode tetap dilakukan di dasbor, atau setelah pelajarannya dijadikan draf.
 
@@ -137,12 +151,12 @@ Jika Anda hanya menutup kelasnya, pelajarannya tetap berstatus terbit. Semuanya 
 - Memutar video dan audio untuk memeriksa teksnya
 - Mengubah sampul atau urutan kelas yang sudah terbit atau diumumkan
 - Menghapus atau mengarsipkan. Kelas baru bisa dihapus setelah Anda mengarsipkannya. Kemajuan pesertanya ikut terhapus, dan ini tidak bisa dibatalkan.
-- Mengatur orang, melihat kemajuan peserta, serta mengunggah PDF dan mengisi penulis dan pemeriksa
+- Mengatur orang dan halaman profilnya, serta melihat kemajuan peserta
 
 ## Akses dan privasi
 
 - Claude hanya bisa mengakses organisasi yang Anda pilih, dengan peran Anda sendiri di setiap kelas.
-- Claude bisa melihat nama dan keterangan semua gambar, video, dan audio organisasi Anda di Berkasna. File dari kiriman formulir tidak ikut terlihat.
+- Claude bisa melihat nama dan keterangan semua gambar, video, audio, dan PDF organisasi Anda di Berkasna. File dari kiriman formulir tidak ikut terlihat.
 - Yang dibaca Claude dikirim ke Claude dan diproses sesuai perjanjian Anda dengan Anthropic. Selengkapnya ada di [kebijakan privasi](https://sawala.cloud/privacy-policy) kami.
 
 ## Jika ada masalah
